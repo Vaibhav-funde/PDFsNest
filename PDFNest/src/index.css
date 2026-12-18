@@ -131,3 +131,18 @@ main:has(> .hero)>.cta{order:8}
 .file-row .file-preview-button:hover{background:color-mix(in srgb,var(--purple) 12%,var(--soft));color:var(--purple)}
 .file-row .file-preview-button svg{width:16px;height:16px}
 @media(max-width:600px){.file-row .file-preview-button span{display:none}.file-row .file-preview-button{padding:7px}}
+
+/* Keep selected files and completed results inside narrow mobile cards. */
+@media(max-width:600px){
+  .workspace,.file-list,.file-row,.work-success{min-width:0;max-width:100%}
+  .file-row{flex-wrap:wrap;column-gap:8px;row-gap:7px;overflow:hidden}
+  .file-row>svg{flex:0 0 22px}
+  .file-row>div{flex:1 1 calc(100% - 32px);width:calc(100% - 32px)}
+  .file-row strong{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .file-row>button:first-of-type{margin-left:auto}
+  .work-success{align-items:flex-start;flex-wrap:wrap;padding:13px}
+  .work-success>svg{flex:0 0 22px;margin-top:2px}
+  .work-success>div{min-width:0;flex:1 1 calc(100% - 34px)}
+  .work-success strong{overflow-wrap:anywhere;word-break:break-word}
+  .work-success .text-button{flex:1 1 100%;width:100%;min-height:42px;margin-top:4px}
+}
