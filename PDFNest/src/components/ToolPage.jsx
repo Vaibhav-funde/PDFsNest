@@ -4,9 +4,7 @@ import { compressPdf, docxToPdf, downloadBlob, downloadZip, extractText, htmlToP
 
 const acceptMap={pdf:'.pdf,application/pdf',jpg:'.jpg,.jpeg,image/jpeg',png:'.png,image/png',docx:'.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pptx:'.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation'}
 const unsupported={
-  'protect-pdf':'pdf-lib does not implement standard PDF password encryption. Creating an unencrypted file while claiming it is protected would be unsafe, so this tool is intentionally unavailable.',
-  'powerpoint-to-pdf':'Browsers cannot faithfully render PPTX slides with fonts, masters, animations, and positioning. A genuine conversion requires LibreOffice, Microsoft Office, or another server-side rendering engine.',
-  'pdf-to-powerpoint':'A browser can render pages as images, but it cannot genuinely reconstruct editable PowerPoint objects and layouts. This build does not create a misleading PPTX.',
+  'unlock-pdf':'This browser build cannot decrypt password-protected PDFs. The current pdf-lib library does not support password decryption, and ignoreEncryption does not genuinely remove security. Open the PDF with its correct password in Adobe Acrobat or another trusted PDF application, remove the password there, and then upload the unlocked copy.',
 }
 
 function FilePicker({tool,files,setFiles,setError}){
@@ -35,7 +33,7 @@ export default function ToolPage({tool}){
     else if(slug==='organize-pdf'){data=await organizePdf(f,range);name='organized.pdf'}
     else if(slug==='rotate-pdf'){data=await rotatePdf(f,range,angle);name='rotated.pdf'}
     else if(slug==='compress-pdf'){data=await compressPdf(f);name='compressed.pdf'}
-    else if(slug==='repair-pdf'||slug==='unlock-pdf'){data=await rewritePdf(f);name=slug==='repair-pdf'?'repaired.pdf':'unlocked-copy.pdf'}
+    else if(slug==='repair-pdf'){data=await rewritePdf(f);name='repaired.pdf'}
     else if(slug==='jpg-to-pdf'||slug==='png-to-pdf'){data=await imagesToPdf(files,{pageSize,orientation});name='images.pdf'}
     else if(slug==='word-to-pdf'){const converted=await docxToPdf(f);data=converted.data;name='document.pdf'}
     else if(slug==='excel-to-pdf'){data=await xlsxToPdf(f);name='workbook.pdf'}
