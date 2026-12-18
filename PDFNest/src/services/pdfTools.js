@@ -12,7 +12,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.mi
 export const readBytes = file => file.arrayBuffer()
 export const sizeLabel = bytes => `${(bytes / 1048576).toFixed(bytes > 1048576 ? 2 : 3)} MB`
 export const downloadBlob = (data, name, type='application/pdf') => saveAs(data instanceof Blob ? data : new Blob([data], { type }), name)
-export const downloadZip = async (entries, name) => { const zip=new JSZip(); entries.forEach(e=>zip.file(e.name,e.data)); saveAs(await zip.generateAsync({type:'blob'}),name) }
+export const downloadZip = async entries => { const zip=new JSZip(); entries.forEach(e=>zip.file(e.name,e.data)); return zip.generateAsync({type:'blob'}) }
 
 export function parseRanges(value, pageCount) {
   if (!value?.trim()) throw new Error('Enter a page range, for example 1-3,5.')

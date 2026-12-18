@@ -132,6 +132,10 @@ main:has(> .hero)>.cta{order:8}
 .file-row .file-preview-button svg{width:16px;height:16px}
 @media(max-width:600px){.file-row .file-preview-button span{display:none}.file-row .file-preview-button{padding:7px}}
 
+.result-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.result-actions .text-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.result-actions .text-button svg{width:17px;height:17px}
+
 /* Keep selected files and completed results inside narrow mobile cards. */
 @media(max-width:600px){
   .workspace,.file-list,.file-row,.work-success{min-width:0;max-width:100%}
@@ -144,5 +148,6 @@ main:has(> .hero)>.cta{order:8}
   .work-success>svg{flex:0 0 22px;margin-top:2px}
   .work-success>div{min-width:0;flex:1 1 calc(100% - 34px)}
   .work-success strong{overflow-wrap:anywhere;word-break:break-word}
-  .work-success .text-button{flex:1 1 100%;width:100%;min-height:42px;margin-top:4px}
+  .result-actions{display:grid;grid-template-columns:1fr;width:100%;margin:4px 0 0}
+  .work-success .text-button{width:100%;min-height:42px}
 }
