@@ -6,8 +6,8 @@ import './index.css'
 import ToolPage from './components/ToolPage'
 import { toolCatalog } from './data/toolCatalog'
 
-const categories = ['All tools', 'Organize', 'Optimize', 'Convert', 'Security']
-const iconMap={Organize:Combine,Optimize:FileArchive,'Convert to PDF':FileImage,'Convert from PDF':Image,Security:LockKeyhole}
+const categories = ['All tools', 'Organize', 'Optimize', 'Convert']
+const iconMap={Organize:Combine,Optimize:FileArchive,'Convert to PDF':FileImage,'Convert from PDF':Image}
 const tools=toolCatalog.map((tool,i)=>({...tool,desc:tool.description,icon:iconMap[tool.category]||FileText,tone:['violet','blue','mint','rose','amber'][i%5]}))
 
 function useTheme(){

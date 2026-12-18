@@ -4,7 +4,6 @@ import { compressPdf, docxToPdf, downloadBlob, downloadZip, extractText, htmlToP
 
 const acceptMap={pdf:'.pdf,application/pdf',jpg:'.jpg,.jpeg,image/jpeg',png:'.png,image/png',docx:'.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pptx:'.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation'}
 const unsupported={
-  'unlock-pdf':'This browser build cannot decrypt password-protected PDFs. The current pdf-lib library does not support password decryption, and ignoreEncryption does not genuinely remove security. Open the PDF with its correct password in Adobe Acrobat or another trusted PDF application, remove the password there, and then upload the unlocked copy.',
 }
 
 function FilePicker({tool,files,setFiles,setError}){
