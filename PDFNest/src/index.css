@@ -133,7 +133,10 @@ main:has(> .hero)>.cta{order:8}
 @media(max-width:600px){.file-row .file-preview-button span{display:none}.file-row .file-preview-button{padding:7px}}
 
 .result-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
-.result-actions .text-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.result-actions .text-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 14px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;font:800 13px Manrope,sans-serif;white-space:nowrap;box-shadow:0 8px 20px color-mix(in srgb,var(--purple) 24%,transparent);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.result-actions .text-button:hover{color:#fff;transform:translateY(-1px);box-shadow:0 11px 24px color-mix(in srgb,var(--purple) 32%,transparent)}
+.result-actions .text-button:first-child:not(:last-child){background:var(--soft);color:var(--purple);border:1px solid color-mix(in srgb,var(--purple) 24%,var(--line));box-shadow:none}
+.result-actions .text-button:first-child:not(:last-child):hover{color:var(--purple);background:color-mix(in srgb,var(--purple) 12%,var(--soft))}
 .result-actions .text-button svg{width:17px;height:17px}
 
 /* Keep selected files and completed results inside narrow mobile cards. */
