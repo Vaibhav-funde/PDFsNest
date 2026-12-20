@@ -1,7 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.com/</loc></url>
-  <url><loc>https://example.com/features</loc></url>
-  <url><loc>https://example.com/all-tools</loc></url>
-  <url><loc>https://example.com/about</loc></url>
+  <url><loc>https://www.pdfsnest.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://www.pdfsnest.com/all-tools</loc><priority>0.9</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/merge-pdf</loc><priority>0.9</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/split-pdf</loc><priority>0.9</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/remove-pages</loc><priority>0.8</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/extract-pages</loc><priority>0.8</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/organize-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/rotate-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/compress-pdf</loc><priority>0.9</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/repair-pdf</loc><priority>0.7</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/jpg-to-pdf</loc><priority>0.9</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/png-to-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/word-to-pdf</loc><priority>0.9</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/excel-to-pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/html-to-pdf</loc><priority>0.7</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/pdf-to-jpg</loc><priority>0.9</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/pdf-to-png</loc><priority>0.8</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/pdf-to-word</loc><priority>0.9</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/pdf-to-text</loc><priority>0.8</priority></url>
+  <url><loc>https://www.pdfsnest.com/tools/pdf-to-excel</loc><priority>0.8</priority></url>
+  <url><loc>https://www.pdfsnest.com/features</loc><priority>0.7</priority></url>
+  <url><loc>https://www.pdfsnest.com/pricing</loc><priority>0.6</priority></url>
+  <url><loc>https://www.pdfsnest.com/about</loc><priority>0.6</priority></url>
+  <url><loc>https://www.pdfsnest.com/contact</loc><priority>0.5</priority></url>
+  <url><loc>https://www.pdfsnest.com/privacy</loc><priority>0.4</priority></url>
+  <url><loc>https://www.pdfsnest.com/terms</loc><priority>0.4</priority></url>
 </urlset>

@@ -22,6 +22,45 @@ function ScrollToTop(){
   return null
 }
 
+const siteUrl='https://www.pdfsnest.com'
+const pageSeo={
+  '/':{title:'PDFsNest — Free Online PDF Tools',description:'Free private PDF tools that process files locally in your browser. Merge, split, compress and convert PDFs with PDFsNest.'},
+  '/all-tools':{title:'Free Online PDF Tools | PDFsNest',description:'Browse free browser-based tools to merge, split, compress, organize and convert PDF files privately.'},
+  '/features':{title:'Private Browser PDF Tools — Features | PDFsNest',description:'Discover local-first PDF processing, clear workflows and private browser-based document tools.'},
+  '/pricing':{title:'Free PDF Tools — Pricing | PDFsNest',description:'Use supported PDFsNest browser PDF tools for free with no account or hidden processing fee.'},
+  '/about':{title:'About PDFsNest — Private PDF Tools',description:'Learn how PDFsNest provides clear, local-first browser tools for common PDF and document tasks.'},
+  '/contact':{title:'Contact PDFsNest Support',description:'Contact PDFsNest support to report a problem or get help with a browser-based PDF tool.'},
+  '/privacy':{title:'Privacy Policy | PDFsNest',description:'Read how PDFsNest handles documents and information in its local-first browser PDF tools.'},
+  '/terms':{title:'Terms and Conditions | PDFsNest',description:'Read the terms and conditions for using PDFsNest browser-based PDF tools.'},
+  '/login':{title:'No Account Required | PDFsNest',description:'Use supported PDFsNest PDF tools without registration, cloud history or a subscription.'}
+}
+
+function Seo(){
+  const {pathname}=useLocation()
+  useEffect(()=>{
+    const tool=toolCatalog.find(item=>pathname===`/tools/${item.slug}`)
+    const meta=tool?{
+      title:`${tool.name} Online Free | PDFsNest`,
+      description:`${tool.description} Use this free ${tool.name.toLowerCase()} tool privately in your browser without uploading files to a PDFsNest processing server.`
+    }:(pageSeo[pathname]||{title:'Page Not Found | PDFsNest',description:'The requested PDFsNest page could not be found.'})
+    const canonical=`${siteUrl}${pathname==='/'?'':pathname}`
+    document.title=meta.title
+    const setMeta=(selector,attribute,value)=>{
+      let element=document.head.querySelector(selector)
+      if(!element){element=document.createElement('meta');document.head.appendChild(element)}
+      element.setAttribute(attribute,value)
+    }
+    setMeta('meta[name="description"]','content',meta.description)
+    setMeta('meta[property="og:title"]','content',meta.title)
+    setMeta('meta[property="og:description"]','content',meta.description)
+    setMeta('meta[property="og:url"]','content',canonical)
+    let link=document.head.querySelector('link[rel="canonical"]')
+    if(!link){link=document.createElement('link');link.rel='canonical';document.head.appendChild(link)}
+    link.href=canonical
+  },[pathname])
+  return null
+}
+
 function Navbar({dark,setDark}){
   const [open,setOpen]=useState(false)
   return <header className="nav-wrap"><nav className="nav container" aria-label="Primary navigation">
@@ -57,4 +96,4 @@ const pages={
 function InfoPage({data}){return <main className="info-page"><div className="container info-layout"><aside><span className="kicker">{data.eyebrow}</span><h1>{data.title}</h1><p className="info-intro">{data.intro}</p>{data.notice&&<div className="info-notice">{data.notice}</div>}<Link className="button" to="/">Back to homepage</Link></aside><div className="info-sections">{data.sections.map(([heading,body])=><section key={heading}><h2>{heading}</h2><p>{body==='supportpdfnest@gmail.com'?<a className="inline-link" href="mailto:supportpdfnest@gmail.com">{body}</a>:body}</p></section>)}</div></div></main>}
 function Footer(){return <footer><div className="container footer-grid"><div><Link className="brand" to="/"><span className="brand-mark"><FileText size={20}/></span>PDFs<span>Nest</span></Link><p>A local-first PDF workspace built for clarity.</p></div><div><strong>Product</strong><Link to="/all-tools">Tools</Link><Link to="/features">Features</Link><Link to="/pricing">Pricing</Link></div><div><strong>Company</strong><Link to="/about">About</Link><Link to="/contact">Contact</Link><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a></div><div><strong>Legal</strong><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div></div><div className="container footer-bottom"><span>© 2026 PDFsNest. Original frontend project.</span><span>Files first. Fuss last.</span></div></footer>}
 
-export default function App(){const [dark,setDark]=useTheme(),[toast,setToast]=useState(null);const notify=(message,type='success')=>{setToast({message,type});setTimeout(()=>setToast(null),3400)};return <BrowserRouter><ScrollToTop/><Navbar dark={dark} setDark={setDark}/><Routes><Route path="/" element={<Home notify={notify}/>}/>{toolCatalog.map(tool=><Route key={tool.slug} path={`/tools/${tool.slug}`} element={<ToolPage tool={tool}/>}/>)}{Object.entries(pages).map(([path,data])=><Route key={path} path={path} element={<InfoPage data={data}/>}/>)}<Route path="*" element={<InfoPage data={['Page not found','This path has no document.','Return home to continue.']}/>}/></Routes><Footer/>{toast&&<div className={`toast ${toast.type}`} role="status">{toast.type==='success'?<Check/>:<X/>}{toast.message}</div>}</BrowserRouter>}
+export default function App(){const [dark,setDark]=useTheme(),[toast,setToast]=useState(null);const notify=(message,type='success')=>{setToast({message,type});setTimeout(()=>setToast(null),3400)};return <BrowserRouter><Seo/><ScrollToTop/><Navbar dark={dark} setDark={setDark}/><Routes><Route path="/" element={<Home notify={notify}/>}/>{toolCatalog.map(tool=><Route key={tool.slug} path={`/tools/${tool.slug}`} element={<ToolPage tool={tool}/>}/>)}{Object.entries(pages).map(([path,data])=><Route key={path} path={path} element={<InfoPage data={data}/>}/>)}<Route path="*" element={<InfoPage data={{title:'Page not found',eyebrow:'404',intro:'This path has no document.',sections:[['Return home','Use the navigation or return to the homepage to continue.']]}}/>}/></Routes><Footer/>{toast&&<div className={`toast ${toast.type}`} role="status">{toast.type==='success'?<Check/>:<X/>}{toast.message}</div>}</BrowserRouter>}
