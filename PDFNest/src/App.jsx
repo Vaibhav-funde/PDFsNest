@@ -77,10 +77,12 @@ function Seo(){
   const {pathname}=useLocation()
   useEffect(()=>{
     const tool=toolCatalog.find(item=>pathname===`/tools/${item.slug}`)
+    const keywordName=tool?.name.toLowerCase()
     const meta=tool?{
-      title:`${tool.name} Online Free | PDFsNest`,
-      description:`${tool.description} Use this free ${tool.name.toLowerCase()} tool privately in your browser without uploading files to a PDFsNest processing server.`
-    }:(pageSeo[pathname]||{title:'Page Not Found | PDFsNest',description:'The requested PDFsNest page could not be found.'})
+      title:tool.slug==='merge-pdf'?'Merge PDF Online Free – Combine PDF Files | PDFsNest':`${tool.name} Online Free | PDFsNest`,
+      description:tool.slug==='merge-pdf'?'Merge PDF files online for free. Combine multiple PDFs in your chosen order privately in your browser—no account or server upload required.':`${tool.description} Use this free ${tool.name.toLowerCase()} tool privately in your browser without uploading files to a PDFsNest processing server.`,
+      keywords:`${keywordName}, ${keywordName} online, free ${keywordName}, PDF tools, PDFsNest`
+    }:{...(pageSeo[pathname]||{title:'Page Not Found | PDFsNest',description:'The requested PDFsNest page could not be found.'}),keywords:'PDF tools, merge PDF, split PDF, compress PDF, convert PDF, PDFsNest'}
     const canonical=`${siteUrl}${pathname==='/'?'':pathname}`
     document.title=meta.title
     const setMeta=(selector,attribute,value)=>{
@@ -89,12 +91,22 @@ function Seo(){
       element.setAttribute(attribute,value)
     }
     setMeta('meta[name="description"]','content',meta.description)
+    setMeta('meta[name="keywords"]','content',meta.keywords)
     setMeta('meta[property="og:title"]','content',meta.title)
     setMeta('meta[property="og:description"]','content',meta.description)
     setMeta('meta[property="og:url"]','content',canonical)
+    setMeta('meta[name="twitter:title"]','content',meta.title)
+    setMeta('meta[name="twitter:description"]','content',meta.description)
     let link=document.head.querySelector('link[rel="canonical"]')
     if(!link){link=document.createElement('link');link.rel='canonical';document.head.appendChild(link)}
     link.href=canonical
+    let schema=document.head.querySelector('script[data-pdfsnest-schema]')
+    if(!schema){schema=document.createElement('script');schema.type='application/ld+json';schema.dataset.pdfsnestSchema='true';document.head.appendChild(schema)}
+    schema.textContent=JSON.stringify(tool?{
+      '@context':'https://schema.org','@type':'WebApplication',name:tool.name,url:canonical,description:meta.description,
+      applicationCategory:'UtilitiesApplication',operatingSystem:'Any',isAccessibleForFree:true,
+      offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},publisher:{'@type':'Organization',name:'PDFsNest',url:siteUrl}
+    }:{'@context':'https://schema.org','@type':'WebSite',name:'PDFsNest',url:siteUrl,description:meta.description})
   },[pathname])
   return null
 }
@@ -134,4 +146,10 @@ const pages={
 function InfoPage({data}){return <main className="info-page"><div className="container info-layout"><aside><span className="kicker">{data.eyebrow}</span><h1>{data.title}</h1><p className="info-intro">{data.intro}</p>{data.notice&&<div className="info-notice">{data.notice}</div>}<Link className="button" to="/">Back to homepage</Link></aside><div className="info-sections">{data.sections.map(([heading,body])=><section key={heading}><h2>{heading}</h2><p>{body==='supportpdfnest@gmail.com'?<a className="inline-link" href="mailto:supportpdfnest@gmail.com">{body}</a>:body}</p></section>)}</div></div></main>}
 function Footer(){return <footer><div className="container footer-grid"><div><Link className="brand" to="/"><span className="brand-mark"><FileText size={20}/></span>PDFs<span>Nest</span></Link><p>A local-first PDF workspace built for clarity.</p></div><div><strong>Product</strong><Link to="/all-tools">Tools</Link><Link to="/features">Features</Link><Link to="/pricing">Pricing</Link></div><div><strong>Company</strong><Link to="/about">About</Link><Link to="/contact">Contact</Link><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a></div><div><strong>Legal</strong><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div></div><div className="container footer-bottom"><span>© 2026 PDFsNest. Original frontend project.</span><span>Files first. Fuss last.</span></div></footer>}
 
-export default function App(){const [dark,setDark]=useTheme(),[toast,setToast]=useState(null);const notify=(message,type='success')=>{setToast({message,type});setTimeout(()=>setToast(null),3400)};return <BrowserRouter><Seo/><ScrollToTop/><Analytics/><Navbar dark={dark} setDark={setDark}/><Routes><Route path="/" element={<Home notify={notify}/>}/>{toolCatalog.map(tool=><Route key={tool.slug} path={`/tools/${tool.slug}`} element={<ToolPage tool={tool}/>}/>)}{Object.entries(pages).map(([path,data])=><Route key={path} path={path} element={<InfoPage data={data}/>}/>)}<Route path="*" element={<InfoPage data={{title:'Page not found',eyebrow:'404',intro:'This path has no document.',sections:[['Return home','Use the navigation or return to the homepage to continue.']]}}/>}/></Routes><Footer/>{toast&&<div className={`toast ${toast.type}`} role="status">{toast.type==='success'?<Check/>:<X/>}{toast.message}</div>}</BrowserRouter>}
+function ToolSeoContent({tool}){
+  if(tool.slug!=='merge-pdf')return null
+  const faqs=[['How can I merge PDF files?','Choose at least two PDFs, arrange their order and select Process file. The combined document will be available to preview and download.'],['Are my PDF files uploaded?','No. This merge workflow runs locally in supported browsers and does not upload documents to a PDFsNest processing server.'],['How many PDFs can I combine?','You can select multiple files, subject to your device memory and the 100 MB limit for each file.'],['Can I change the PDF order?','Yes. Use the up and down controls beside each selected file before processing.']]
+  return <section className="container tool-seo-content" aria-label="Merge PDF guide"><div className="tool-guide-intro"><h2>Combine PDFs securely in your browser</h2><p>Combine two or more PDF documents into one organized file directly in your browser. PDFsNest processes supported files locally, so your documents are not uploaded to a PDFsNest processing server.</p></div><div className="tool-guide-grid"><article><h2>How to merge PDF files</h2><ol><li>Choose two or more PDF files.</li><li>Use the arrow controls to arrange them in the correct order.</li><li>Select Process file, then preview or download the merged PDF.</li></ol></article><article><h3>Private browser processing</h3><p>Your supported PDF files stay in the current browser tab during the merge.</p></article><article><h3>Choose the document order</h3><p>Arrange complete documents before creating the final combined PDF.</p></article><article><h3>Free and account-free</h3><p>Merge PDFs without registration, a subscription or a processing fee.</p></article></div><div className="tool-faq"><h2>Merge PDF frequently asked questions</h2>{faqs.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div><nav className="related-tools" aria-label="Related PDF tools"><strong>Related tools</strong><Link to="/tools/split-pdf">Split PDF</Link><Link to="/tools/compress-pdf">Compress PDF</Link><Link to="/tools/organize-pdf">Organize PDF</Link></nav></section>
+}
+
+export default function App(){const [dark,setDark]=useTheme(),[toast,setToast]=useState(null);const notify=(message,type='success')=>{setToast({message,type});setTimeout(()=>setToast(null),3400)};return <BrowserRouter><Seo/><ScrollToTop/><Analytics/><Navbar dark={dark} setDark={setDark}/><Routes><Route path="/" element={<Home notify={notify}/>}/>{toolCatalog.map(tool=><Route key={tool.slug} path={`/tools/${tool.slug}`} element={<><ToolPage tool={tool}/><ToolSeoContent tool={tool}/></>}/>)}{Object.entries(pages).map(([path,data])=><Route key={path} path={path} element={<InfoPage data={data}/>}/>)}<Route path="*" element={<InfoPage data={{title:'Page not found',eyebrow:'404',intro:'This path has no document.',sections:[['Return home','Use the navigation or return to the homepage to continue.']]}}/>}/></Routes><Footer/>{toast&&<div className={`toast ${toast.type}`} role="status">{toast.type==='success'?<Check/>:<X/>}{toast.message}</div>}</BrowserRouter>}
