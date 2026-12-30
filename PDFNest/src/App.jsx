@@ -115,10 +115,14 @@ function Seo(){
 
 function Navbar({dark,setDark}){
   const [open,setOpen]=useState(false)
+  const themeButton = <button className="icon-button" onClick={()=>setDark(!dark)} aria-label="Toggle theme">{dark?<Sun/>:<Moon/>}</button>
   return <header className="nav-wrap"><nav className="nav container" aria-label="Primary navigation">
     <Link className="brand" to="/"><span className="brand-mark"><FileText size={21}/></span>PDFs<span>Nest</span></Link>
-    <button className="icon-button menu-button" onClick={()=>setOpen(!open)} aria-label="Toggle menu">{open?<X/>:<Menu/>}</button>
-    <div className={`nav-links ${open?'open':''}`}>{[['Tools','/all-tools'],['Features','/features'],['Pricing','/pricing'],['About','/about'],['Login','/login']].map(([l,p])=><NavLink key={p} to={p} onClick={()=>setOpen(false)}>{l}</NavLink>)}<button className="icon-button" onClick={()=>setDark(!dark)} aria-label="Toggle theme">{dark?<Sun/>:<Moon/>}</button><a className="button small" href="/#tools">Get started</a></div>
+    <div className="mobile-actions">
+      {themeButton}
+      <button className="icon-button menu-button" onClick={()=>setOpen(!open)} aria-label="Toggle menu">{open?<X/>:<Menu/>}</button>
+    </div>
+    <div className={`nav-links ${open?'open':''}`}>{[['Tools','/all-tools'],['Features','/features'],['Pricing','/pricing'],['About','/about'],['Login','/login']].map(([l,p])=><NavLink key={p} to={p} onClick={()=>setOpen(false)}>{l}</NavLink>)}{themeButton}<a className="button small" href="/#tools">Get started</a></div>
   </nav></header>
 }
 
